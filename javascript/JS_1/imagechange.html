@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mouse Over Event Example</title>
+</head>
+<body>
+
+<h2 id="text">Move your mouse over the image!</h2>
+
+<img id="mainImage" 
+     src="/360535.jpg" 
+     width="200" 
+     onmouseover="changeContent()" 
+     onmouseout="resetContent()">
+
+<script>
+function changeContent() {
+    document.getElementById("text").innerHTML = "You are hovering over the image!";
+    document.getElementById("mainImage").src = "/2.jpg";
+}
+
+function resetContent() {
+    document.getElementById("text").innerHTML = "Move your mouse over the image!"
+    document.getElementById("mainImage").src = "/360535.jpg";
+}
+</script>
+
+</body>
+</html>

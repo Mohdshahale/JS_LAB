@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Exam</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        .question {
+            margin-bottom: 20px;
+        }
+        #result {
+            font-size: 20px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Online Exam</h2>
+
+<div class="question">
+    <p>1) What is the capital of India?</p>
+    <input type="radio" name="q1" value="Delhi"> Delhi<br>
+    <input type="radio" name="q1" value="Mumbai"> Mumbai<br>
+    <input type="radio" name="q1" value="Kolkata"> Kolkata<br>
+</div>
+
+<div class="question">
+    <p>2) 5 + 7 = ?</p>
+    <input type="radio" name="q2" value="10"> 10<br>
+    <input type="radio" name="q2" value="12"> 12<br>
+    <input type="radio" name="q2" value="14"> 14<br>
+</div>
+
+<div class="question">
+    <p>3) Which language runs in the browser?</p>
+    <input type="radio" name="q3" value="JavaScript"> JavaScript<br>
+    <input type="radio" name="q3" value="Python"> Python<br>
+    <input type="radio" name="q3" value="C++"> C++<br>
+</div>
+
+<button onclick="checkAnswers()">Submit Exam</button>
+
+<p id="result"></p>
+
+<script>
+function checkAnswers() {
+    let score = 0;
+
+    // Correct answers
+    let ans1 = "Delhi";
+    let ans2 = "12";
+    let ans3 = "JavaScript";
+
+    // User answers
+    let q1 = document.querySelector('input[name="q1"]:checked');
+    let q2 = document.querySelector('input[name="q2"]:checked');
+    let q3 = document.querySelector('input[name="q3"]:checked');
+
+    // Check answers (only if selected)
+    if (q1 && q1.value === ans1) score++;
+    if (q2 && q2.value === ans2) score++;
+    if (q3 && q3.value === ans3) score++;
+
+    document.getElementById("result").innerHTML =
+        "Your Score: " + score + " / 3";
+}
+</script>
+
+</body>
+</html>

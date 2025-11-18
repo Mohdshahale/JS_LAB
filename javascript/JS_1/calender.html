@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calendar</title>
+</head>
+<body>
+
+<h2>Simple JavaScript Calendar</h2>
+
+<label>Enter a Year: </label>
+<input type="number" id="year" placeholder="e.g. 2025">
+<button onclick="showCalendar()">Show Calendar</button>
+
+<div id="calendar"></div>
+
+<script>
+function showCalendar() {
+    let year = document.getElementById("year").value;
+    if (!year) {
+        alert("Please enter a year");
+        return;
+    }
+
+    let calendar = "";
+    let months = ["January","February","March","April","May","June",
+                  "July","August","September","October","November","December"];
+
+    for (let m = 0; m < 12; m++) {
+        calendar += "<h3>" + months[m] + " " + year + "</h3>";
+
+    
+        calendar += "Sun Mon Tue Wed Thu Fri Sat<br>";
+
+        let firstDay = new Date(year, m, 1).getDay();  
+        let daysInMonth = new Date(year, m + 1, 0).getDate();  
+
+        for (let i = 0; i < firstDay; i++) {
+            calendar += " --- ";
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+            calendar += (d < 10 ? "  " + d : d) + "  ";
+            if ((firstDay + d) % 7 === 0) calendar += "<br>";
+        }
+
+        calendar += "<br><br>";
+    }
+
+    document.getElementById("calendar").innerHTML = calendar;
+}
+</script>
+
+</body>
+</html>
